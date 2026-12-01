@@ -1,0 +1,46 @@
+﻿网络实训平台 许可协议
+
+版本 3.0.0
+
+
+本项目为开源软件，采用 MIT 许可协议。
+
+【版权归属】
+本软件版权归 HachiFeng 所有。
+
+【使用与分发】
+在遵守 MIT 协议条款的前提下，您可以自由使用、复制、修改和分发本软件。
+
+【免责声明】
+本软件按“原样”提供，不提供任何明示或暗示的担保。作者不对使用本软件产生的任何后果承担责任。
+
+完整协议文本见随附的 LICENSE 文件，或访问 https://opensource.org/licenses/MIT
+项目主页与问题反馈：https://github.com/HachiFeng/network-lab-release
+
+
+------------------------------------------------------------
+以下为 MIT 许可协议全文
+------------------------------------------------------------
+
+
+MIT License
+
+Copyright (c) 2026 HachiFeng
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

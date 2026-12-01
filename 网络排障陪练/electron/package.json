@@ -1,0 +1,6 @@
+{
+  "name": "network-lab-desktop",
+  "description": "网络实训平台桌面客户端（Electron 外壳，业务代码在上级目录）。版本号取自上级 package.json，此处不写 version，避免两处漂移。",
+  "main": "main.js",
+  "private": true
+}

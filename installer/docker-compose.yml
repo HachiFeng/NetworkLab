@@ -1,0 +1,65 @@
+# ============================================================================
+#  docker-compose.yml —— 网络实训平台 Web 部署
+#  ---------------------------------------------------------------------------
+#  用法（必须在**项目根**执行，因为构建上下文是 `..`）：
+#      cd "C:/Users/31532/WorkBuddy AI/2026-09-29-10-34-30"
+#      docker compose -f installer/docker-compose.yml up -d
+#      docker compose -f installer/docker-compose.yml logs -f
+#      docker compose -f installer/docker-compose.yml down
+#
+#  说明：compose 里相对路径默认相对 compose 文件所在目录解析，
+#        context: .. 即项目根目录。
+# ============================================================================
+
+services:
+  networklab:
+    build:
+      context: ..
+      dockerfile: installer/Dockerfile
+    image: networklab:2.1.0
+    container_name: networklab
+    # 容器异常退出/宿主机重启后自动拉起。手动 stop 不会触发重启。
+    restart: unless-stopped
+
+    ports:
+      # 宿主 3000 -> 容器 3000。若宿主机 3000 已被占用，改成 "8080:3000" 之类。
+      - "3000:3000"
+
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      LOG_LEVEL: info
+      # 大模型调用超时，必须小于前端 90s 超时，保持 80s
+      REQUEST_TIMEOUT_MS: "80000"
+      # 容器内不需要自动开浏览器
+      NO_OPEN: "1"
+      # 自动更新清单地址（可选）。留空则 /api/update/check 返回"未配置更新源"。
+      # 真实值请放在 .env 或 secrets 里，不要提交进仓库。
+      # UPDATE_MANIFEST_URL: "https://example.com/networklab/update-manifest.json"
+
+    volumes:
+      # 持久化用户配置（含大模型 API Key）。**不要**用 bind mount 覆盖成空目录，
+      # 否则容器重建时配置丢失。
+      - networklab-data:/app/data
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get({host:'127.0.0.1',port:3000,path:'/api/health',timeout:4000},r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+    # 日志轮转，避免长期运行把磁盘写满
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+volumes:
+  networklab-data:
+    driver: local

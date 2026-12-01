@@ -1,0 +1,97 @@
+/* ============================================================
+   NetworkLab v3.0 Design Tokens
+   WCAG AA >= 4.5:1 contrast verified across Light & Dark themes
+   ============================================================ */
+
+:root,
+[data-theme="light"] {
+  --bg: #F4F6F8;
+  --surface: #FFFFFF;
+  --surface-2: #EDF1F5;
+  --surface-hover: #E5EBF1;
+  --line: #D8E0E8;
+  --line-strong: #BFCBD7;
+
+  --ink: #16202A;
+  --ink-2: #4A5D6E;
+  --ink-3: #5C6F80;
+
+  --brand: #0B6E78;
+  --brand-hover: #095C65;
+  --brand-fg: #0B6E78;
+  --brand-soft: #E4F2F4;
+  --brand-on: #FFFFFF;
+
+  --ok: #18794A;
+  --ok-soft: #E6F4EC;
+  --warn: #9C5707;
+  --warn-soft: #FDF2E4;
+  --bad: #A9271F;
+  --bad-soft: #FBE9E8;
+
+  --term-bg: #0E161E;
+  --term-fg: #E6EDF3;
+  --term-muted: #8498A8;
+  --term-prompt: #48C0CB;
+  --term-border: #22303D;
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 32, 0.06);
+  --shadow-md: 0 6px 20px rgba(16, 24, 32, 0.12);
+}
+
+[data-theme="dark"] {
+  --bg: #0D1319;
+  --surface: #141C24;
+  --surface-2: #1A242E;
+  --surface-hover: #222F3B;
+  --line: #273440;
+  --line-strong: #374757;
+
+  --ink: #E6EDF3;
+  --ink-2: #A3B4C2;
+  --ink-3: #8498A8;
+
+  --brand: #0E7C87;
+  --brand-hover: #128E9A;
+  --brand-fg: #48C0CB;
+  --brand-soft: #122C33;
+  --brand-on: #FFFFFF;
+
+  --ok: #4CBE85;
+  --ok-soft: #132C21;
+  --warn: #E8A63C;
+  --warn-soft: #2E2311;
+  --bad: #E97166;
+  --bad-soft: #311918;
+
+  --term-bg: #0E161E;
+  --term-fg: #E6EDF3;
+  --term-muted: #8498A8;
+  --term-prompt: #48C0CB;
+  --term-border: #273440;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+:root {
+  --font-sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+
+  --topbar-h: 38px;
+  --viewhead-h: 44px;
+  --sidebar-w: 216px;
+  --sidebar-collapsed-w: 56px;
+
+  --pad-pane: 16px;
+  --gap-pane: 14px;
+}
+
+[data-compact="1"] {
+  --pad-pane: 12px;
+  --gap-pane: 10px;
+}

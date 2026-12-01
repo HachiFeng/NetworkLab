@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>总览工作台 · 网络实训平台</title>
+<meta name="description" content="《网络互联设备配置》课程实训平台：交换机仿真实操、排障陪练、配置评测、智能助教与课程知识库">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script>
+/* 主题预处理：在样式表加载之前就把 data-theme 定下来，避免首屏闪白/闪黑。
+   取值逻辑与 assets/theme.js 保持一致（localStorage: nt_theme_v1；
+   ?theme=light|dark|auto 可强制指定，供自动化截图使用）。 */
+(function () {
+  try {
+    var KEY = 'nt_theme_v1';
+    var forced = /[?&]theme=(light|dark|auto)(?:&|$)/.exec(location.search);
+    var mode = forced ? forced[1] : (localStorage.getItem(KEY) || 'auto');
+    if (mode !== 'light' && mode !== 'dark' && mode !== 'auto') mode = 'auto';
+    var dark = mode === 'dark' ||
+      (mode === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var root = document.documentElement;
+    root.dataset.theme = dark ? 'dark' : 'light';
+    root.dataset.themeMode = mode;
+    root.style.colorScheme = dark ? 'dark' : 'light';
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+  }
+})();
+</script>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Windows 11 风格标题栏：应用标识 + 名称，右侧放全局工具 -->
+  <header class="titlebar">
+    <button class="side-toggle" id="sideToggle" type="button"
+            aria-label="收起或展开侧栏" aria-expanded="true" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="2.4"/><path d="M9.2 4v16"/>
+      </svg>
+    </button>
+    <span class="tb-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#FFFFFF" stroke-width="2.4"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21.5V13.5h14v8"/><circle cx="9" cy="22" r="2.6" fill="#FFFFFF" stroke="none"/>
+        <circle cx="16" cy="13" r="2.6" fill="#FFFFFF" stroke="none"/>
+        <circle cx="23" cy="22" r="2.6" fill="#FFFFFF" stroke="none"/>
+      </svg>
+    </span>
+    <span class="tb-title" id="tbTitle" data-i18n="app.name">网络实训平台</span>
+    <span class="tb-sub" id="tbSub" data-i18n="app.sub">网络互联设备配置 · 课程配套</span>
+    <span class="tb-spacer"></span>
+    <div class="titlebar-tools">
+      <div class="theme-switch" id="themeHost" role="group" aria-label="主题切换"></div>
+    </div>
+  </header>
+
+  <div class="shell">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="#FFFFFF" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21.5V13.5h14v8"/><circle cx="9" cy="22" r="2.6" fill="#FFFFFF" stroke="none"/>
+            <circle cx="16" cy="13" r="2.6" fill="#FFFFFF" stroke="none"/>
+            <circle cx="23" cy="22" r="2.6" fill="#FFFFFF" stroke="none"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name" id="brandName" data-i18n="app.name">网络实训平台</div>
+          <div class="brand-sub" id="brandSub" data-i18n="app.sub">网络互联设备配置 · 课程配套</div>
+          <span class="brand-badge" id="brandBadge" hidden></span>
+        </div>
+      </div>
+      <nav class="nav" id="nav" aria-label="主导航"></nav>
+      <div class="side-foot">
+        <div class="side-status">
+          <span class="led" id="led" aria-hidden="true"></span>
+          <span id="statusText" role="status" aria-live="polite">正在连接服务…</span>
+        </div>
+        <div class="side-meta" id="statusMeta" aria-live="polite"></div>
+      </div>
+    </aside>
+
+    <button class="sidebar-scrim" id="sidebarScrim" type="button" aria-label="关闭导航" hidden></button>
+
+    <div class="main">
+      <header class="topstrip">
+        <button class="nav-toggle" id="navToggle" type="button"
+                aria-label="打开导航菜单" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
+        </button>
+        <div class="topstrip-title">
+          <h1 id="pageTitle">总览工作台</h1>
+          <div class="sub" id="pageSub"></div>
+        </div>
+        <div class="topstrip-tools">
+          <div class="topstrip-actions" id="pageActions"></div>
+        </div>
+      </header>
+      <div class="page-body">
+        <main class="wrap" id="view" tabindex="-1">
+          <!-- 首屏骨架：脚本接管 view 之前先给一个形状，避免白屏 -->
+          <div class="boot-skeleton" aria-hidden="true">
+            <div class="skeleton skeleton-line tall w25"></div>
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+
+<script src="assets/watermark.js"></script>
+<script src="assets/edition.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/cases.js"></script>
+<script src="assets/evaluator.js"></script>
+<script src="assets/coach.js"></script>
+<script src="assets/theme.js"></script>
+<script src="assets/appearance.js"></script>
+<!-- 首屏只内联「首页」视图；其余 9 个视图（sandbox/lab/cmd/agent/kb/coach/settings/prefs）
+     由 app.js 的 ensureViews 在路由切过去时按需加载 —— 首屏因此少解析 ~230KB JS。 -->
+<script src="assets/app.js"></script>
+<script src="assets/view-home.js"></script>
+<script>App.boot();</script>
+
+</body>
+</html>
