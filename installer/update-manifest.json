@@ -1,0 +1,98 @@
+{
+  "_comment": "网络实训平台 · 自动更新清单（模板）。客户端 GET 这个 JSON 与服务端本地版本比对。字段由服务端 server/update.js 读取并透传给前端。",
+  "_comment_deploy": "发布新版本时：① 把 version / url / notes / publishedAt 改成新版本；② 把本文件推到可公网访问的静态地址；③ 把该地址配到部署环境的 UPDATE_MANIFEST_URL 环境变量里（见 installer/README.md）。\n\n服务端清单地址取自环境变量 UPDATE_MANIFEST_URL。**默认留空** —— 留空时不发任何网络请求，直接返回「无更新」，这是离线机房的默认姿态。",
+
+  "_comment_ignored_fields": "⚠️ 下面这些键在清单里出现也会被服务端**忽略**，不要指望它们生效：current / hasUpdate 由服务端自己算；channel / sha256 / sizeBytes / minSupported / mandatory 属于**预留字段**，后端当前不消费（前端的对应展示也还没做）。保留它们是为了将来扩展，不代表现在能用。",
+
+  "version": "3.0.0",
+  "latest": "3.0.0",
+  "url": "https://github.com/HachiFeng/network-lab-release/releases/download/v3.0.0/NetworkLab-3.0.0-Setup.exe",
+  "notes": "3.0.0：全新 Vue 3 + Arco Design + Vue Flow 双工作区架构；学习与仿真区新增 STP/Eth-Trunk/VRRP/OSPF 轻量仿真、交互式协议拆解实验室、随堂测验与学习档案服务端持久化；真实网络排查区完整集成 42 项工程排查工具并收紧局域网回环访问控制。",
+  "publishedAt": "2026-12-01T08:00:00Z",
+
+  "channel": "stable",
+  "sha256": null,
+  "sizeBytes": null,
+  "minSupported": "2.0.0",
+  "mandatory": false,
+
+  "_fields": {
+    "version": "【服务端读取｜首选】远端最新版本号，x.y.z 或 vx.y.z。服务端 normalize 后与本地 package.json 的 version 做**逐段数值**比较。",
+    "latest": "【服务端读取｜兼容别名】与 version 等价。服务端按 `data.version || data.latest` 取值，**version 优先**。两个都缺 → 判「无更新」。当前模板里两者写同一个值。",
+    "url": "【服务端读取】新版本安装包下载地址。服务端只校验**响应里**的 url 是否为字符串，不校验协议；但清单地址本身必须是 http/https。发布时指向 GitHub Release 资产直链。",
+    "notes": "【服务端读取】更新说明摘要。服务端会 `slice(0, 2000)` 截断，纯文本或极简 Markdown。",
+    "publishedAt": "【服务端读取】ISO 8601 UTC 发布时间，如 2026-09-29T12:00:00Z。服务端只做「是否为字符串」的判断。",
+    "channel": "【预留·当前不消费】发布通道 stable / beta。服务端接受 ?channel= 参数，但当前 stable 与 beta **共用同一个清单地址**，不做分流。",
+    "sha256": "【预留·当前不消费】新版本安装包的 SHA-256。客户端没有校验逻辑，留 null 即可。",
+    "sizeBytes": "【预留·当前不消费】安装包字节数。留 null 即可；真实值见 installer/out/SHA256SUMS.txt。",
+    "minSupported": "【预留·当前不消费】仍然支持的最低版本。",
+    "mandatory": "【预留·当前不消费】是否强制更新。"
+  },
+
+  "_server_response": {
+    "_comment": "服务端 GET /api/update/check?channel=stable 的**响应**形状（即前端真正拿到的东西）。离线/超时/404/非 JSON/无更新等一切异常，返回的都是同一形状且 hasUpdate=false，**绝不返回 500**。",
+    "shape": {
+      "ok": true,
+      "data": {
+        "current": "2.4.1",
+        "latest": "2.4.1",
+        "hasUpdate": false,
+        "url": "",
+        "notes": "",
+        "publishedAt": ""
+      }
+    },
+    "current": "【前端展示】服务端回填的**本地当前版本**，取自 package.json（不是从请求参数带上来）。用于显示「当前 x → 最新 y」。",
+    "latest": "【前端展示】远端最新版本；无更新时等于 current。",
+    "hasUpdate": "【前端分流】服务端算出：`compareVersion(latest, current) > 0`（逐段数值比较，忽略 -beta 之类后缀）。**清单里的 hasUpdate 无效**，以本字段为准。",
+    "url": "【前端展示·仅在有更新时有值】下载页地址。hasUpdate=false 时为空串。",
+    "notes": "【前端展示·仅在有更新时有值】更新说明。hasUpdate=false 时为空串。",
+    "publishedAt": "【前端展示·仅在有更新时有值】发布时间。hasUpdate=false 时为空串。"
+  },
+
+  "_frontend_mapping": {
+    "_comment": "服务端响应字段 → 前端消费位置。方砚按此实现；『必须静默』的项不得出现任何视觉打扰。",
+    "hasUpdate == true": [
+      "在首页「总览工作台」的版本号旁，显示一枚可点的小徽标 / 文字链，例如「有新版本 2.2.0」。",
+      "点击后弹出一个**非模态**面板（不要遮罩、不要拦截操作），面板内容依次为：",
+      "  ① 标题：发现新版本 {latest}（当前 {current}）；",
+      "  ② 正文：{notes}（若为空则整段隐藏，不要留空框）；",
+      "  ③ 时间：发布于 {publishedAt}（若为空则隐藏该行）；",
+      "  ④ 一个主按钮「前往下载」→ window.open(url, '_blank', 'noopener')；",
+      "  ⑤ 一个次按钮「稍后再说」→ 关闭面板。",
+      "按钮文案必须写清『下载』而不是『更新』——本平台**不会自动更新**，只提供下载入口。"
+    ],
+    "hasUpdate == false": [
+      "**必须完全静默**：不显示徽标、不弹面板、不弹 toast、不写控制台警告、不改变任何布局。",
+      "前端不得因为 hasUpdate=false 而显示『已是最新版本』之类的提示 —— 离线机房下这是常态，弹一次就是骚扰。",
+      "也不得在后台轮询重试：服务端已经做了 5s 超时与全异常兜底，前端再轮询只会放大无谓请求。",
+      "默认情况下（UPDATE_MANIFEST_URL 未配置）服务端根本不发网络请求，前端拿到的一定是 hasUpdate=false。"
+    ],
+    "字段缺省值": [
+      "url / notes / publishedAt 在 hasUpdate=false 时为空串 ''。前端取值前必须先判 hasUpdate，不要写 `if (data.url)` 就弹窗。",
+      "notes 最长 2000 字符，渲染时按纯文本处理（或极简 Markdown），**不要直接用 innerHTML 注入**。"
+    ]
+  },
+
+  "_capability_boundary": [
+    "客户端能力边界（务必如实告知用户）：只做『检查 → 提示 → 打开下载页』三件事。",
+    "不做静默自动更新：pkg 打的单文件 exe 没有内置更新机制，替换正在运行的 exe 在 Windows 上会因文件占用失败。",
+    "不做后台静默下载安装：避免杀软误报与权限问题。",
+    "不做差分/增量升级：整包替换。",
+    "下载与安装由用户手动完成：点『前往下载』打开浏览器，下载完成后手动运行安装包覆盖安装。",
+    "覆盖安装会保留 data\\（用户的大模型 Key 配置）；卸载时默认也保留，见 installer\\网络实训平台.iss 的 [Code] CurUninstallStepChanged。"
+  ],
+
+  "_replacement_checklist": [
+    "发布前必须逐项把占位符换成真实值 —— 本文件里所有 {OWNER} / {REPO} 都**不是**真实仓库，照抄会得到一个 404 链接。",
+    "① slug：把 url 里的 {OWNER}/{REPO} 换成真实 GitHub 仓库（格式 owner/repo）。",
+    "   同时把 installer\\网络实训平台.iss 里的 RepoSlug 默认值 your-org/network-lab 一并用 ISCC /DRepoSlug=owner/repo 覆盖。",
+    "② version / latest：改成这次发布的版本号（两处保持一致）。",
+    "③ url：确认 tag 与文件名都对得上，形如 .../releases/download/v<版本>/网络实训平台-<版本>-x64-安装包.exe。",
+    "④ notes：写这次真实改了什么；不要写『若干优化』这类空话。",
+    "⑤ publishedAt：改成真实发布时间（ISO 8601 UTC）。",
+    "⑥ 静态地址：把本文件推到可公网访问的地址，并把该地址配到部署机的 UPDATE_MANIFEST_URL。",
+    "⑦ 自检：浏览器直接打开清单地址应能拿到 JSON；再访问 http://localhost:3000/api/update/check 确认返回 hasUpdate=true（本地版本低于清单版本时）。",
+    "⑧ 占位符自检：grep 本文件，{OWNER} / {REPO} / your-org 出现次数必须为 0 才能发布。"
+  ]
+}

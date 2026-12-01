@@ -1,0 +1,40 @@
+# ===== 运行时数据（含真实 API Key，绝不入库）=====
+网络排障陪练/data/
+
+# ===== 构建产物（均可由脚本重建）=====
+网络排障陪练/dist/
+网络排障陪练/dist-*/
+网络排障陪练/release/
+installer/out/
+
+# ===== 内部文档 / 比赛材料（不入库，本地保留）=====
+参赛作品包/
+交付文档/
+deliverables/
+output/
+PROJECT_HANDOVER.md
+项目审计报告.md
+项目审计与交付报告*.md
+项目续作与Windows交付说明.md
+AI续作团队工作指令.md
+tools/dump_prompt.js
+tools/make_qr.py
+
+# ===== 会话与工作目录数据（不入库）=====
+.workbuddy-ai/
+.workbuddy/
+
+# ===== 旧产物归档（大二进制，不入库）=====
+网络排障陪练/归档_旧产物/
+
+# ===== 依赖 =====
+node_modules/
+
+# ===== 日志与临时文件 =====
+*.log
+working/
+.tmp/
+.DS_Store
+
+# ===== 会话临时文件 =====
+.wbapp*.genie

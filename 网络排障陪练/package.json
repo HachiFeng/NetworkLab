@@ -1,0 +1,58 @@
+{
+  "name": "network-troubleshooting-coach",
+  "version": "3.0.0",
+  "author": "HachiFeng",
+  "private": true,
+  "description": "《网络互联设备配置》课程实训平台：交换机仿真实操、排障陪练、配置评测、智能助教与真实网络排查工具箱",
+  "main": "server/index.js",
+  "bin": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "dist:electron": "node ../tools/build_client_installer.js normal",
+    "test": "node ../tools/run_all_tests.js",
+    "test:quick": "node ../tools/run_all_tests.js --quick",
+    "test:server": "node ../tools/test_server_v2.js",
+    "test:nettools": "node ../tools/test_nettools_all.js"
+  },
+  "build": {
+    "appId": "com.skills.networklab",
+    "productName": "网络实训平台",
+    "directories": {
+      "output": "../../.nl-build/normal"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "dist-web/**/*",
+      "assets/**/*",
+      "index.html",
+      "package.json",
+      "!**/node_modules/**"
+    ],
+    "extraMetadata": {
+      "main": "electron/main.js"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/app.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "网络实训平台",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "网络实训平台-${version}-Setup.${ext}"
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "electron": "^44.5.0",
+    "electron-builder": "^26.15.3"
+  }
+}

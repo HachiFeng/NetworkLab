@@ -1,0 +1,11 @@
+{
+  "stamp": "NetworkLab::NL-WM-0D747DEEEDE700FC@github.com/HachiFeng/network-lab-release::2026-12-01T09:10:42.227Z::19B6EC87E365",
+  "id": "NL-WM-0D747DEEEDE700FC",
+  "repo": "github.com/HachiFeng/network-lab-release",
+  "version": "3.0.0",
+  "edition": "normal",
+  "owner": "HachiFeng",
+  "buildTime": "2026-12-01T09:10:42.227Z",
+  "buildHash": "19B6EC87E365",
+  "gitHead": "e95d951"
+}
